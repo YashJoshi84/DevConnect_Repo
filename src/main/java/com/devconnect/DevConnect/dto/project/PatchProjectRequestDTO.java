@@ -6,10 +6,16 @@ import org.hibernate.validator.constraints.URL;
 
 import java.util.List;
 
-public class UpdateProjectRequestDTO {
-    @Size(max = 200)
+/**
+ * Request body for PATCH /api/v1/projects/{id} (partial update).
+ *
+ * Every field is optional. A field that is omitted OR sent as explicit null is left
+ * unchanged. A non-null techStack replaces the whole tech stack ([] clears it).
+ */
+public class PatchProjectRequestDTO {
+    @Size(min = 1, max = 200)
     private String projectTitle;
-    @Size(max = 5000)
+    @Size(min = 1, max = 255)
     private String description;
     private List<String> techStack;
     @Positive

@@ -13,53 +13,31 @@ import java.util.Optional;
 public interface DeveloperRepository extends JpaRepository<Developer, Long> {
 
     // ─── Methods Inherited from JpaRepository ────────────────────
-    // These are automatically available — no implementation needed:
-    //
-    // Developer save(Developer developer)        → INSERT or UPDATE
-    // Optional<Developer> getReferenceById(Long id)      → SELECT WHERE id = ?
-    // List<Developer> findAll()                  → SELECT * FROM developers
-    // Page<Developer> findAll(Pageable pageable) → paginated SELECT
-    // void deleteById(Long id)                   → DELETE WHERE id = ?
-    // boolean existsById(Long id)                → SELECT COUNT WHERE id = ?
-    // long count()                               → SELECT COUNT(*)
-    // void deleteAll()                           → DELETE all rows
-
+    // save(), findById(), findAll(), existsById(), deleteById(), count() ...
 
     // ─── Derived Query Methods ────────────────────────────────────
-    // Spring reads the method NAME and generates SQL automatically.
-    // This is called "Query Method Derivation".
 
-    /**
-     * Derived query: SELECT * FROM developers WHERE email = ?
-     * Spring parses: findBy → WHERE, Email → email column
-     */
+    /** SELECT * FROM developers WHERE developer_email = ? */
     Optional<Developer> findByEmail(String email);
 
-    /**
-    * SELECT COUNT(*) FROM developers WHERE email = ? OR phone_number = ?
-     */
-    public boolean existsByEmailOrPhoneNumber(String email, String phoneNumber);
+    /** Duplicate checks used on create. */
+    boolean existsByEmail(String email);
 
+    boolean existsByPhoneNumber(String phoneNumber);
 
-    /**
-     * Custom JPQL query for skill-based search.
-     * JPQL (Java Persistence Query Language) uses entity class names and field names,
-     * not table/column names.
-     *
-     * This query:
-     *   - Selects distinct Developer objects
-     *   - Joins on the skills collection
-     *   - Filters where skill name matches (case insensitive)
-     */
-    @Query("SELECT DISTINCT d FROM Developer d JOIN d.skills s WHERE LOWER(s) = LOWER(:skillName)")
-    public List<Developer> getDeveloperBySkill(@Param("skillName") String skill);
+    /** Duplicate checks used on update: another developer (not this id) already uses the value. */
+    boolean existsByEmailAndDeveloperIdNot(String email, Long developerId);
+
+    boolean existsByPhoneNumberAndDeveloperIdNot(String phoneNumber, Long developerId);
+
+    // ─── Custom JPQL ──────────────────────────────────────────────
 
     /**
-     * Native SQL query (using actual table/column names, not entity names).
-     * Use when JPQL can't express what you need.
+     * Skill-based search. JPQL uses entity/field names (Developer.skills, Skill.name),
+     * not table/column names. DISTINCT prevents the same developer appearing once per
+     * matching join row.
      */
-    @Query(value = "SELECT COUNT(*) FROM developers WHERE email = :email AND " +
-            "phone_number = :phoneNumber", nativeQuery = true)
-    Optional<Developer> findByEmailAndPhoneNumber(String email, String phoneNumber);
-
+    @Query("SELECT DISTINCT d FROM Developer d JOIN d.skills s " +
+            "WHERE LOWER(s.name) = LOWER(:skillName) ORDER BY d.developerId")
+    List<Developer> getDeveloperBySkill(@Param("skillName") String skill);
 }

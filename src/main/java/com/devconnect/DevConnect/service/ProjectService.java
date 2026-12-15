@@ -1,25 +1,29 @@
 package com.devconnect.DevConnect.service;
 
 import com.devconnect.DevConnect.dto.project.CreateProjectRequestDTO;
+import com.devconnect.DevConnect.dto.project.PatchProjectRequestDTO;
 import com.devconnect.DevConnect.dto.project.ProjectResponseDTO;
-import com.devconnect.DevConnect.dto.project.UpdateProjectRequestDTO;
+import com.devconnect.DevConnect.dto.project.ReplaceProjectRequestDTO;
 
 import java.util.List;
 
+/**
+ * Project use cases. Missing projects/owners raise ResourceNotFoundException (404) and a
+ * duplicate title for the same owner raises DuplicateResourceException (409).
+ */
 public interface ProjectService {
 
-    public List<ProjectResponseDTO> getAllProjects();
+    List<ProjectResponseDTO> getAllProjects();
 
-    public ProjectResponseDTO getProjectById(Long id);
+    ProjectResponseDTO getProjectById(Long id);
 
-    public List<ProjectResponseDTO> getProjectsBySkill(String skill);
+    List<ProjectResponseDTO> getProjectsBySkill(String skill);
 
-    public List<ProjectResponseDTO> getProjectsByDeveloperId(Long id);
+    List<ProjectResponseDTO> getProjectsByDeveloperId(Long developerId);
 
-    public ProjectResponseDTO createProject(CreateProjectRequestDTO request);
+    ProjectResponseDTO createProject(CreateProjectRequestDTO request);
 
-    public ProjectResponseDTO replaceProject(Long id, UpdateProjectRequestDTO request);
+    ProjectResponseDTO replaceProject(Long id, ReplaceProjectRequestDTO request);
 
-    public ProjectResponseDTO updateProject(Long id, UpdateProjectRequestDTO request);
-
+    ProjectResponseDTO updateProject(Long id, PatchProjectRequestDTO request);
 }

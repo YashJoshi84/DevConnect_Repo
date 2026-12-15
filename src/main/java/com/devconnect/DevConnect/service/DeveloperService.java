@@ -2,31 +2,26 @@ package com.devconnect.DevConnect.service;
 
 import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequestDTO;
 import com.devconnect.DevConnect.dto.developer.DeveloperResponseDTO;
-import com.devconnect.DevConnect.dto.developer.UpdateDeveloperRequestDTO;
+import com.devconnect.DevConnect.dto.developer.PatchDeveloperRequestDTO;
+import com.devconnect.DevConnect.dto.developer.ReplaceDeveloperRequestDTO;
 
 import java.util.List;
-import java.util.Optional;
 
+/**
+ * Developer use cases. Missing records raise ResourceNotFoundException (404) and
+ * email/phone clashes raise DuplicateResourceException (409).
+ */
 public interface DeveloperService {
 
-    /*
+    List<DeveloperResponseDTO> getAllDevelopers();
 
-     */
-    public List<DeveloperResponseDTO> getAllDevelopers();
+    DeveloperResponseDTO getDeveloperById(Long developerId);
 
+    List<DeveloperResponseDTO> getDevelopersBySkill(String skill);
 
-    public Optional<DeveloperResponseDTO> getDeveloperById(Long developerId);
+    DeveloperResponseDTO createDeveloper(CreateDeveloperRequestDTO request);
 
-    public List<DeveloperResponseDTO> getDevelopersBySkill(String skill);
+    DeveloperResponseDTO replaceDeveloper(Long developerId, ReplaceDeveloperRequestDTO request);
 
-    public DeveloperResponseDTO createDeveloper(
-            CreateDeveloperRequestDTO createDeveloperRequestDTO);
-
-    public DeveloperResponseDTO replaceDeveloper(Long developerId, UpdateDeveloperRequestDTO request);
-
-    public DeveloperResponseDTO updateDeveloper(Long developerId, UpdateDeveloperRequestDTO request);
-
-
-
-
+    DeveloperResponseDTO updateDeveloper(Long developerId, PatchDeveloperRequestDTO request);
 }

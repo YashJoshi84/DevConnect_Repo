@@ -8,11 +8,17 @@ import org.hibernate.validator.constraints.URL;
 
 import java.util.List;
 
+/**
+ * Request body for POST /api/v1/projects.
+ * The owner is referenced by id and resolved through DeveloperRepository.
+ * id and createdAt are server-controlled.
+ */
 public class CreateProjectRequestDTO {
     @NotBlank @Size(max = 200)
     private String projectTitle;
-    @NotBlank @Size(max = 5000)
+    @NotBlank @Size(max = 255)
     private String description;
+    /** Skill names, e.g. ["Java", "PostgreSQL"]. Unknown names are created as new skills. */
     private List<String> techStack;
     @NotNull @Positive
     private Long ownerId;

@@ -3,6 +3,12 @@ package com.devconnect.DevConnect.dto.developer;
 import jakarta.validation.constraints.*;
 import org.hibernate.validator.constraints.URL;
 
+import java.util.List;
+
+/**
+ * Request body for POST /api/v1/developers.
+ * id, createdAt and updatedAt are server-controlled and therefore not accepted here.
+ */
 public class CreateDeveloperRequestDTO {
 
     @NotBlank(message = "Name is required and must not be blank")
@@ -23,7 +29,7 @@ public class CreateDeveloperRequestDTO {
     private String phoneNumber;
 
     @NotBlank(message = "Bio is required and must not be empty")
-    @Size(max = 2000, message = "Bio must not exceed 2000 characters")
+    @Size(max = 255, message = "Bio must not exceed 255 characters")
     private String bio;
 
     @URL(message = "Please enter a valid URL")
@@ -36,6 +42,9 @@ public class CreateDeveloperRequestDTO {
     @Min(value = 0, message = "Years of experience cannot be negative")
     @Max(value = 60, message = "Years of experience cannot exceed 60")
     private Double yearsOfExperience;
+
+    /** Skill names, e.g. ["Java", "Spring Boot"]. Unknown names are created as new skills. */
+    private List<String> skills;
 
     public CreateDeveloperRequestDTO() {}
 
@@ -94,5 +103,13 @@ public class CreateDeveloperRequestDTO {
 
     public void setYearsOfExperience(Double yearsOfExperience) {
         this.yearsOfExperience = yearsOfExperience;
+    }
+
+    public List<String> getSkills() {
+        return skills;
+    }
+
+    public void setSkills(List<String> skills) {
+        this.skills = skills;
     }
 }
