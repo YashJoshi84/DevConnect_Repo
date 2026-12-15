@@ -1,105 +1,76 @@
 package com.devconnect.DevConnect.controller;
 
-import com.devconnect.DevConnect.model.Project;
+import com.devconnect.DevConnect.dto.project.CreateProjectRequestDTO;
+import com.devconnect.DevConnect.dto.project.ProjectResponseDTO;
+import com.devconnect.DevConnect.dto.project.UpdateProjectRequestDTO;
 import com.devconnect.DevConnect.service.ProjectService;
-import jdk.javadoc.doclet.Reporter;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1/projects")
 public class ProjectController {
-
     private final ProjectService projectService;
 
     public ProjectController(ProjectService projectService) {
         this.projectService = projectService;
     }
 
+    @PostMapping
+    public ResponseEntity<ProjectResponseDTO> createProject(
+            @Valid @RequestBody CreateProjectRequestDTO request) {
+        ProjectResponseDTO created = projectService.createProject(request);
+        return created == null
+                ? ResponseEntity.status(HttpStatus.CONFLICT).build()
+                : ResponseEntity.status(HttpStatus.CREATED).body(created);
+    }
 
     @GetMapping
-    public ResponseEntity<List<Project>> getAllProjects() {
-
-        List<Project> projects = projectService.getAllProjects();
-
-        if(projects == null || projects.isEmpty()) {
-            return ResponseEntity.notFound().build();
-        }
-
-        return ResponseEntity.ok(projects);
+    public ResponseEntity<List<ProjectResponseDTO>> getAllProjects() {
+        List<ProjectResponseDTO> projects = projectService.getAllProjects();
+        return projects == null || projects.isEmpty()
+                ? ResponseEntity.notFound().build()
+                : ResponseEntity.ok(projects);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Project> getProjectById(@PathVariable Long id) {
-        Project project = projectService.getProjectById(id);
-
-        if(project == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
-
-        return ResponseEntity.ok(project);
-    }
-
-    @GetMapping("/search")
-    public ResponseEntity<List<Project>> getProjectsBySkill(@RequestParam String skill) {
-        List<Project> projects = projectService.getProjectsBySkill(skill);
-
-        if(projects == null || projects.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
-
-        return ResponseEntity.ok(projects);
-    }
-
-    @GetMapping("/developers/{id}")
-    public ResponseEntity<List<Project>> getProjectsByDeveloperId(@PathVariable Long id) {
-        List<Project> projects = projectService.getProjectsByDeveloperId(id);
-
-        if(projects == null || projects.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
-
-        return ResponseEntity.ok(projects);
-    }
-
-    @PostMapping
-    public ResponseEntity<Project> createProject(@RequestBody Project project) {
-        Project newProject = projectService.createProject(project);
-
-        if(newProject == null) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).build();
-        }
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(newProject);
+    public ResponseEntity<ProjectResponseDTO> getProjectById(@PathVariable Long id) {
+        ProjectResponseDTO project = projectService.getProjectById(id);
+        return project == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(project);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Project> replaceProject(@PathVariable Long id, @RequestBody Project project) {
-        Project updatedProject = projectService.replaceProject(id, project);
-
-        if(updatedProject == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
-
-        return ResponseEntity.ok().body(updatedProject);
+    public ResponseEntity<ProjectResponseDTO> replaceProject(
+            @PathVariable Long id, @Valid @RequestBody UpdateProjectRequestDTO request) {
+        ProjectResponseDTO updated = projectService.replaceProject(id, request);
+        return updated == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(updated);
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<Project> updateProject(@PathVariable Long id,
-                                                 @RequestBody Map<String, Object> updatedValues) {
-        Project updatedProject = projectService.updateProject(id, updatedValues);
-
-        if(updatedProject == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
-
-        return ResponseEntity.ok().body(updatedProject);
+    public ResponseEntity<ProjectResponseDTO> updateProject(
+            @PathVariable Long id, @Valid @RequestBody UpdateProjectRequestDTO request) {
+        ProjectResponseDTO updated = projectService.updateProject(id, request);
+        return updated == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(updated);
     }
 
+    @GetMapping("/search")
+    public ResponseEntity<List<ProjectResponseDTO>> getProjectsBySkill(@RequestParam String skill) {
+        List<ProjectResponseDTO> projects = projectService.getProjectsBySkill(skill);
+        return projects == null || projects.isEmpty()
+                ? ResponseEntity.notFound().build()
+                : ResponseEntity.ok(projects);
+    }
 
-
+    @GetMapping("/developers/{developerId}")
+    public ResponseEntity<List<ProjectResponseDTO>> getProjectsByDeveloperId(
+            @PathVariable Long developerId) {
+        List<ProjectResponseDTO> projects = projectService.getProjectsByDeveloperId(developerId);
+        return projects == null || projects.isEmpty()
+                ? ResponseEntity.notFound().build()
+                : ResponseEntity.ok(projects);
+    }
 }

@@ -1,46 +1,48 @@
 package com.devconnect.DevConnect.service.Impl;
 
+import com.devconnect.DevConnect.dto.project.CreateProjectRequestDTO;
+import com.devconnect.DevConnect.dto.project.ProjectResponseDTO;
+import com.devconnect.DevConnect.dto.project.UpdateProjectRequestDTO;
 import com.devconnect.DevConnect.model.Project;
 import com.devconnect.DevConnect.service.ProjectService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Map;
 
 @Service
 public class ProjectServiceImpl implements ProjectService {
     @Override
-    public List<Project> getAllProjects() {
+    public List<ProjectResponseDTO> getAllProjects() {
         return List.of();
     }
 
     @Override
-    public Project getProjectById(Long id) {
+    public ProjectResponseDTO getProjectById(Long id) {
         return null;
     }
 
     @Override
-    public List<Project> getProjectsBySkill(String skill) {
+    public List<ProjectResponseDTO> getProjectsBySkill(String skill) {
         return List.of();
     }
 
     @Override
-    public List<Project> getProjectsByDeveloperId(Long id) {
+    public List<ProjectResponseDTO> getProjectsByDeveloperId(Long id) {
         return List.of();
     }
 
     @Override
-    public Project createProject(Project project) {
+    public ProjectResponseDTO createProject(CreateProjectRequestDTO request) {
         return null;
     }
 
     @Override
-    public Project replaceProject(Long id, Project project) {
+    public ProjectResponseDTO replaceProject(Long id, UpdateProjectRequestDTO request) {
         return null;
     }
 
     @Override
-    public Project updateProject(Long id, Map<String, Object> updatedValues) {
+    public ProjectResponseDTO updateProject(Long id, UpdateProjectRequestDTO request) {
         return null;
     }
 }

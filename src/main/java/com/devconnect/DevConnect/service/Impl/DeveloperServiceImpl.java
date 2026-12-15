@@ -2,6 +2,7 @@ package com.devconnect.DevConnect.service.Impl;
 
 import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequestDTO;
 import com.devconnect.DevConnect.dto.developer.DeveloperResponseDTO;
+import com.devconnect.DevConnect.dto.developer.UpdateDeveloperRequestDTO;
 import com.devconnect.DevConnect.model.Developer;
 import com.devconnect.DevConnect.repository.DeveloperRepository;
 import com.devconnect.DevConnect.service.DeveloperService;
@@ -20,19 +21,18 @@ public class DeveloperServiceImpl implements DeveloperService {
     }
 
     @Override
-    public List<Developer> getAllDevelopers() {
-        return developerRepository.findAll();
+    public List<DeveloperResponseDTO> getAllDevelopers() {
+        return developerRepository.findAll().stream().map(DeveloperResponseDTO::from).toList();
     }
 
     @Override
-    public Optional<Developer> getDeveloperById(Long developerId) {
-        return developerRepository.findById(developerId);
+    public Optional<DeveloperResponseDTO> getDeveloperById(Long developerId) {
+        return developerRepository.findById(developerId).map(DeveloperResponseDTO::from);
     }
 
     @Override
-    public List<Developer> getDevelopersBySkill(String skill) {
-
-        return developerRepository.getDeveloperBySkill(skill);
+    public List<DeveloperResponseDTO> getDevelopersBySkill(String skill) {
+        return developerRepository.getDeveloperBySkill(skill).stream().map(DeveloperResponseDTO::from).toList();
 
     }
 
@@ -59,6 +59,18 @@ public class DeveloperServiceImpl implements DeveloperService {
         Developer savedDeveloper = developerRepository.save(newDeveloper);
 
         return DeveloperResponseDTO.from(savedDeveloper);
+    }
+
+    // Update behavior is intentionally deferred to Step 2.
+    @Override
+    public DeveloperResponseDTO replaceDeveloper(Long developerId, UpdateDeveloperRequestDTO request) {
+        return null;
+    }
+
+    // Update behavior is intentionally deferred to Step 2.
+    @Override
+    public DeveloperResponseDTO updateDeveloper(Long developerId, UpdateDeveloperRequestDTO request) {
+        return null;
     }
 
 }
